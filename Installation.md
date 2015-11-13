@@ -34,7 +34,10 @@ Change the following parameters:
 
 
 # Configure available methods
-The current version of DIVAServices supports executables to be either JAVA or CoffeeScript executables. In your new copy of the ``conf/json`` folder open the ``services.json`` file.
+This section covers what needs to be done configure the methods that should be available on DIVAServices. The current version of DIVAServices supports executables to be either JAVA or CoffeeScript executables. 
+
+## services.json 
+In your new copy of the ``conf/json`` folder open the ``services.json`` file.
 In there you find example configurations. Here follows an explanation of all parameters:
  * ``service``: the name of the service
  * ``path``: path under which this services is accessible (this will lead to http://rootUrl/path)
@@ -53,3 +56,8 @@ In there you find example configurations. Here follows an explanation of all par
   * ``ocropyLanguageModelsPath``: Path to the ocropy language models
   * ``resultFile``: Path to where the result file should be saved (if output == file)
   * ``outputImage``: Filename for the computed result image
+
+For each method that should be available create a JSON-object in the services array.
+
+## info.json file for the method
+For each method a info.json file needs to be created. Each such ``info.json`` file needs to be located at the following path: ``jsonPath/path/info.json`` where ``jsonPath`` is the path as defined in ``conf/server.xxx.json``and ``path`` as defined for the specific method in the ``services.json``.
