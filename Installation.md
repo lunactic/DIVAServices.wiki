@@ -33,5 +33,23 @@ Change the following parameters:
  * ``paths/noisingXmlPath`` path to the noising xml file (if installed)
 
 
-
-# 
+# Configure available methods
+The current version of DIVAServices supports executables to be either JAVA or CoffeeScript executables. In your new copy of the ``conf/json`` folder open the ``services.json`` file.
+In there you find example configurations. Here follows an explanation of all parameters:
+ * ``service``: the name of the service
+ * ``path``: path under which this services is accessible (this will lead to http://rootUrl/path)
+ * ``executablePath``: path to the executable
+ * ``programType``: the type of the program
+ * ``allowParallel``: boolean indicating wheter or not two instances of the application can run at the same time on the same image
+ * ``output``: specifiyng how the output will be produced (currently supported is **console**, or **file**
+ * ``parameters``: a list of neccessary parameter names. There is a list of reserved words here which can be used to access different fixed information:
+  * ``matlabPath``: Path to the matlab installation
+  * ``matlabScriptPath``: Path to the matlab scripts
+  * ``inputFileExtension``: file extension of the input image
+  * ``inputImage``: path to the input image
+  * ``inputImageUrl``: URL of the input image
+  * ``imageRootPath``: Root path of the images
+  * ``outputFolder``: Output folder for results (the folder in which the input image is saved)
+  * ``ocropyLanguageModelsPath``: Path to the ocropy language models
+  * ``resultFile``: Path to where the result file should be saved (if output == file)
+  * ``outputImage``: Filename for the computed result image
