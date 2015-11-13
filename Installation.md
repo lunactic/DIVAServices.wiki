@@ -61,3 +61,19 @@ For each method that should be available create a JSON-object in the services ar
 
 ## info.json file for the method
 For each method a info.json file needs to be created. Each such ``info.json`` file needs to be located at the following path: ``jsonPath/path/info.json`` where ``jsonPath`` is the path as defined in ``conf/server.xxx.json``and ``path`` as defined for the specific method in the ``services.json``.
+Such an ``info.json`` file contains three main blocks:
+### Description
+Contains basic information about the method such as ``name``, and ``description``. In the ``info`` object the following information can further be added:
+ * ``author``: Author of the method
+ * ``email``: E-Mail Address of the author
+ * ``DOI`` : [DOI](https://www.doi.org/) of a research paper further explaining the method
+ * ``works on``: Short explanation, giving information on which images the method can be applied to.
+
+### Input
+Contains information about all the required parameters. An input can be one of the following types: 
+ * ``select``: requiring the selection of on of the provided ``values``
+ * ``number``: specifying a number parameter. Can be further described using the ``min``, ``max``, ``steps``, and ``default`` field of the ``options`` object.
+ * ``string``: specifying a string parameter.
+ 
+### Example
+Should provide an input/output example.
