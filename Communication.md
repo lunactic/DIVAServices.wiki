@@ -8,6 +8,10 @@ For a visualization of the OpenAPI documentation please use the [SwaggerUI](http
 
 In the following subchapters we explain the different default routes that are available.
 
+## Getting Information
+All existing information can be received using HTTP GET requests.
+The following default routes are available
+
 ### Root information
 **/**
 
@@ -159,9 +163,6 @@ where:
 }
 ````
 
-
-
-
 ## JSON Schemas
 DIVAServices builds on [JSON-Schemas](http://json-schema.org/) to validate the integrity of most of its requests. The schemas are vailable in the [conf/schemas](https://github.com/lunactic/DIVAServices/tree/release-1.1/conf/schemas) folder in the repository.
 For users of DIVAServices the following schemas are of interest:
@@ -169,16 +170,71 @@ For users of DIVAServices the following schemas are of interest:
  * *detailsAlgorithmSchema.json*: contains the definition when creating a GET request to an existing algorithm 
  * *responseSchema.json*: contains the definition of the default response of a POST request to an algorithm
 
-## Getting Information
-All existing information can be received using HTTP GET requests.
-The following default routes are available
-
-
 
 ## Uploading data
+Image data can be provided using the /upload route described below.
 
+### /upload
+
+It is possible to send one, or multiple images at once to store them on the DIVAServices backend. Each POST request to upload leads to the creation of a new collection where all images are stored in together.
+
+Images can be provided as the following types:
+ * ``image``: the image encoded as base64 string. This should be used as a fallback if the image can not be provided over http.
+ * ``url``: A URL to the image
+ * ``iiif``: A URL to a IIIF manifest file. The process will automatically fetch all images included in the manifest
+
+**Request body for a single image**
+```` JSON
+{
+    "images": [
+        {
+            "type": "url",
+            "value": "http://www.e-codices.unifr.ch/loris/ubb/ubb-A-II-0004/ubb-A-II-0004_0002r.jp2/full/pct:25/0/default.jpg"
+        }
+    ]
+}
+````
+
+**Request for multiple images**
+````JSON
+{
+	"images":[
+		{
+			"type":"url",
+			"value":"http://www.e-codices.unifr.ch/loris/ubb/ubb-A-II-0004/ubb-A-II-0004_0002r.jp2/full/pct:25/0/default.jpg"
+		},
+		{
+			"type":"url",
+			"value":"http://www.e-codices.unifr.ch/loris/saa/saa-4530/saa-4530_029.jp2/full/pct:25/0/default.jpg"
+		}
+	]
+}
+````
+
+**Request for IIIF manifest file**
+````JSON
+{
+	"images":[
+		{
+			"type":"iiif",
+			"value":"http://www.e-codices.unifr.ch/metadata/iiif/gf-FlawOf/manifest.json"
+		}
+	]
+}
+````
+
+**Example Response**
+````JSON
+{
+	"collection": "orangeinfinitewrasse"
+}
+````
 ## Executing Methods
 
+Methods can be executed using POST requests to the URLs of a specific method.
+
 ### <a name="execution"> Performing a POST request
+A method can be executed with a POST request to the respecting URL (e.g http//divaservices.unifr.ch/binarization/krakenbinarization/1)
+
 
 ### Getting the results
