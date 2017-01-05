@@ -3,8 +3,8 @@ In this part we explain how communication with DIVAServices is performed, what r
 ## Introduction
 DIVAServices is a RESTFul Web Service, this means all communcation is performed using standard HTTP request (in our case mainly GET and POST requests).
 
-If you are only interested in a technical overview of the available routes you can access the [OpenAPI](https://www.openapis.org/) configuration file available here: [swagger.json](conf/swagger.json).
-For a visualization of the OpenAPI documentation please use the [SwaggerUI](http://petstore.swagger.io/) and "Explore" the raw content of of the [swagger.json](conf/swagger.json) file
+If you are only interested in a technical overview of the available routes you can access the [OpenAPI](https://www.openapis.org/) configuration file available here: [swagger.json](../release-1.1/conf/swagger.json).
+For a visualization of the OpenAPI documentation please use the [SwaggerUI](http://petstore.swagger.io/) and "Explore" the raw content of of the [swagger.json](../release-1.1/conf/swagger.json) file
 
 In the following subchapters we explain the different default routes that are available.
 
@@ -15,7 +15,7 @@ The following default routes are available
 ### Root information
 **/**
 
-Provides an overview of all available methods. The entries follow the following JSON-Schema: [conf/schemas/generalAlgorithmSchema.json](conf/schemas/generalAlgorithmSchema.json)
+Provides an overview of all available methods. The entries follow the following JSON-Schema: [conf/schemas/generalAlgorithmSchema.json](../release-1.1/conf/schemas/generalAlgorithmSchema.json)
 
 **Example Response**
 ``` JSON
@@ -172,7 +172,7 @@ The response contains the URLs to all existing result files of the computed resu
 
 #### /detailResultUrl
 To retrieve the actual results of a computed input image or on input data follow the ``resultLink```URL retrieved from either the collection results or the response from a POST request (see [Performing a POST request](#execution))
-The content of  follows the following JSON-Schema: [responseSchema.json](conf/schemas/responseSchema.json)
+The content of  follows the following JSON-Schema: [responseSchema.json](../release-1.1/conf/schemas/responseSchema.json)
 
 The URL to retrieve a detailed result has the following scheme: ``http://$BASE_URL$/images/$COLLECTION_NAME$/$METHOD_NAME$_$EXECUTION_NUMBER$/$IMAGE_NAME$.json ``
 
@@ -208,7 +208,7 @@ where:
 ````
 
 ## JSON Schemas
-DIVAServices builds on [JSON-Schemas](http://json-schema.org/) to validate the integrity of most of its requests. The schemas are vailable in the [conf/schemas](https://github.com/lunactic/DIVAServices/tree/release-1.1/conf/schemas) folder in the repository.
+DIVAServices builds on [JSON-Schemas](http://json-schema.org/) to validate the integrity of most of its requests. The schemas are vailable in the [conf/schemas](../release-1.1/conf/schemas) folder in the repository.
 For users of DIVAServices the following schemas are of interest:
  * *generalAlgorithmSchema.json*: contains the definition of the response of the root request to DIVAServices (e.g. the response you receive when going to http://divaservices.unifr.ch)
  * *detailsAlgorithmSchema.json*: contains the definition when creating a GET request to an existing algorithm 
@@ -318,7 +318,7 @@ The example method from the information section can be excuted as follows:
 }
 ```
 
-The contents are as follows (The schema is defined in: [conf/schemas/responseSchema.json](../conf/schemas/responseSchema.json):
+The contents are as follows (The schema is defined in: [conf/schemas/responseSchema.json](../release-1.1/conf/schemas/responseSchema.json):
 
 * ``results``: An array with the result links to all detailed results of the processed images / inputs
 * ``collection``: The name of the processed collection
