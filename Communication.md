@@ -49,27 +49,90 @@ This will return a JSON object of the detailed information:
 ``` JSON
 {
   "general": {
-    "name": "kraken binarization",
-    "description": "Binarization from the kraken package",
-    "author": "Marcel Würsch",
-    "affiliation": "University of Fribourg",
-    "email": "lunactic@gmail.com",
-    "website": "http://kraken.re/",
+    "name": "Seam Carving Textline Extraction",
+    "description": "Text line extraction using seam carving method",
+    "author": "Nikolaos Arvanitopoulos",
+    "affiliation": "EPFL",
+    "email": "no_email@no-email.com",
+    "website": "http://ivrl.epfl.ch/research/handwriting_recognition/text_line_extraction",
     "DOI": "10.1109/ICFHR.2014.127",
     "license": "Other",
-    "type": "binarization",
-    "expectedRuntime": 6,
-    "executions": 2
+    "type": "textline",
+    "expectedRuntime": -1,
+    "executions": 0
   },
   "input": [
+    {
+      "mcr2014b": {
+        "userdefined": false
+      }
+    },
     {
       "inputImage": {
         "userdefined": false
       }
     },
     {
+      "outputFolder": {
+        "userdefined": false
+      }
+    },
+    {
+      "inputFileExtension": {
+        "userdefined": false
+      }
+    },
+    {
       "resultFile": {
         "userdefined": false
+      }
+    },
+    {
+      "number": {
+        "name": "smooth",
+        "description": "smoothing for projection profile matching",
+        "options": {
+          "required": true,
+          "default": 0.0003,
+          "min": 0.0001,
+          "max": 0.9999,
+          "steps": 0.0001
+        },
+        "userdefined": true
+      }
+    },
+    {
+      "number": {
+        "name": "slices",
+        "description": "number of image slices for projection profile matching",
+        "options": {
+          "required": true,
+          "default": 4,
+          "min": 2,
+          "max": 8,
+          "steps": 1
+        },
+        "userdefined": true
+      }
+    },
+    {
+      "number": {
+        "name": "sigma",
+        "description": "standard deviation for gaussian smoothing",
+        "options": {
+          "required": true,
+          "default": 3,
+          "min": 2,
+          "max": 5,
+          "steps": 0.1
+        },
+        "userdefined": true
+      }
+    },
+    {
+      "highlighter": {
+        "type": "rectangle",
+        "userdefined": true
       }
     }
   ]
@@ -298,6 +361,24 @@ The example method from the information section can be excuted as follows:
     }
   ],
   "inputs":{
+    "sigma":3,
+    "slices":4,
+    "smooth":0.0003,
+    "highlighter":{
+      "closed":true,
+      "type":"rectangle",
+      "segments":[
+        [
+          0,0
+        ],[
+          0,100
+        ],[
+          100,100
+        ],[
+          100,0
+        ]
+      ]
+    }
   }
 }
 ```
