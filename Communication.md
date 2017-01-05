@@ -24,16 +24,60 @@ Provides an overview of all available methods. The entries follow the following 
     "name": "Text Block Extraction",
     "description": "Text block extraction method",
     "type": "layout analysis",
-    "url": "http://divaservices.unifr.ch/extraction/textblock"
+    "url": "http://divaservices.unifr.ch/extraction/textblock/1"
   },
   {
     "name": "Multi Scale Interest Point Detection",
     "description": "Multi scale interest point detectors based on Gaussian scale space",
     "type": "interest points",
-    "url": "http://divaservices.unifr.ch/ipd/multiscale"
+    "url": "http://divaservices.unifr.ch/ipd/multiscale/1"
+  },
+  {
+    "name": "kraken binarization",
+    "description": "Binarization from the kraken package",
+    "type": "binarization",
+    "url": "http://divaservices.unifr.ch/binarization/krakenbinarization/1"
   }
 ]
 ```
+
+### Method information
+To access detailed information about a method create a GET request to the specific url (e.g. http://divaservices.unifr.ch/binarization/krakenbinarization/1).
+This will return a JSON object of the detailed information:
+
+**Example Response**
+``` JSON
+{
+  "general": {
+    "name": "kraken binarization",
+    "description": "Binarization from the kraken package",
+    "author": "Marcel Würsch",
+    "affiliation": "University of Fribourg",
+    "email": "lunactic@gmail.com",
+    "website": "http://kraken.re/",
+    "DOI": "10.1109/ICFHR.2014.127",
+    "license": "Other",
+    "type": "binarization",
+    "expectedRuntime": 6,
+    "executions": 2
+  },
+  "input": [
+    {
+      "inputImage": {
+        "userdefined": false
+      }
+    },
+    {
+      "resultFile": {
+        "userdefined": false
+      }
+    }
+  ]
+}
+```
+The ``general`` section contains overview information about the method, its creator and runtime information.
+
+The ``input`` section contains information about parameters this method needs. (For details see [Performing a POST request](#execution))
 
 ### Collection information
 #### /collections
