@@ -318,7 +318,7 @@ The example method from the information section can be excuted as follows:
 }
 ```
 
-The contents are as follows (The schema is defined in: [conf/schemas/responseSchema.json](conf/schemas/responseSchema.json):
+The contents are as follows (The schema is defined in: [conf/schemas/responseSchema.json](../conf/schemas/responseSchema.json):
 
 * ``results``: An array with the result links to all detailed results of the processed images / inputs
 * ``collection``: The name of the processed collection
