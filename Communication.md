@@ -3,8 +3,8 @@ In this part we explain how communication with DIVAServices is performed, what r
 ## Introduction
 DIVAServices is a RESTFul Web Service, this means all communcation is performed using standard HTTP request (in our case mainly GET and POST requests).
 
-If you are only interested in a technical overview of the available routes you can access the [OpenAPI](https://www.openapis.org/) configuration file available here: [swagger.json](https://github.com/lunactic/DIVAServices/blob/release-1.1/conf/swagger.json).
-For a visualization of the OpenAPI documentation please use the [SwaggerUI](http://petstore.swagger.io/) and "Explore" the raw content of of the [swagger.json](https://raw.githubusercontent.com/lunactic/DIVAServices/release-1.1/conf/swagger.json) file
+If you are only interested in a technical overview of the available routes you can access the [OpenAPI](https://www.openapis.org/) configuration file available here: [swagger.json](conf/swagger.json).
+For a visualization of the OpenAPI documentation please use the [SwaggerUI](http://petstore.swagger.io/) and "Explore" the raw content of of the [swagger.json](conf/swagger.json) file
 
 In the following subchapters we explain the different default routes that are available.
 
@@ -15,7 +15,7 @@ The following default routes are available
 ### Root information
 **/**
 
-Provides an overview of all available methods. The entries follow the following JSON-Schema: [conf/schemas/generalAlgorithmSchema.json](https://github.com/lunactic/DIVAServices/blob/release-1.1/conf/schemas/generalAlgorithmSchema.json)
+Provides an overview of all available methods. The entries follow the following JSON-Schema: [conf/schemas/generalAlgorithmSchema.json](conf/schemas/generalAlgorithmSchema.json)
 
 **Example Response**
 ``` JSON
@@ -41,7 +41,7 @@ Provides an overview of all available methods. The entries follow the following 
 ]
 ```
 
-### Method information
+###<a name="methodinfo"> Method information
 To access detailed information about a method create a GET request to the specific url (e.g. http://divaservices.unifr.ch/binarization/krakenbinarization/1).
 This will return a JSON object of the detailed information:
 
@@ -172,7 +172,7 @@ The response contains the URLs to all existing result files of the computed resu
 
 #### /detailResultUrl
 To retrieve the actual results of a computed input image or on input data follow the ``resultLink```URL retrieved from either the collection results or the response from a POST request (see [Performing a POST request](#execution))
-The content of  follows the following JSON-Schema: [responseSchema.json](https://github.com/lunactic/DIVAServices/blob/release-1.1/conf/schemas/responseSchema.json)
+The content of  follows the following JSON-Schema: [responseSchema.json](conf/schemas/responseSchema.json)
 
 The URL to retrieve a detailed result has the following scheme: ``http://$BASE_URL$/images/$COLLECTION_NAME$/$METHOD_NAME$_$EXECUTION_NUMBER$/$IMAGE_NAME$.json ``
 
@@ -280,5 +280,82 @@ Methods can be executed using POST requests to the URLs of a specific method.
 ### <a name="execution"> Performing a POST request
 A method can be executed with a POST request to the respecting URL (e.g http//divaservices.unifr.ch/binarization/krakenbinarization/1)
 
+The method information (see [get method information](#methodinfo)) provides the necessary information about which parameters need to be set.
+
+Parameters with ``userdefined:false`` do not need to be explicetly set.
+
+To execute a method create a POST request to the specific method URL.
+
+The example method from the information section can be excuted as follows:
+
+**Example Request**
+```JSON
+{
+  "images":[
+    {
+      "type":"collection",
+      "value":"fearfulneedyinchworm"
+    }
+  ],
+  "inputs":{
+  }
+}
+```
+
+**Example Response**
+```JSON
+{
+	"results": [
+		{
+			"md5": "c82dbc39d70b495d33ac6546c0551e8a",
+			"resultLink": "http://divaservices.unifr.ch/images/fearfulneedyinchworm/binarizationkrakenbinarization1_0/input0.json"
+		}
+	],
+	"collection": "fearfulneedyinchworm",
+	"resultLink": "http://divaservices.unifr.ch/images/fearfulneedyinchworm/binarizationkrakenbinarization1_0/result.json",
+	"status": "done",
+	"statusCode": 202
+}
+```
+
+The contents are as follows (The schema is defined in: [conf/schemas/responseSchema.json](conf/schemas/responseSchema.json):
+
+* ``results``: An array with the result links to all detailed results of the processed images / inputs
+* ``collection``: The name of the processed collection
+* ``resultLink``: The link to access this result (the url to receive the same response)
+* ``status``: A status message
+* ``statusCode``: A status code
 
 ### Getting the results
+To access the detailed results for an image create a GET response to the ``resultLink`` corresponding to the md5 hash of the image. This will return the detailed results:
+
+**Example Response**
+```JSON
+{
+  "output": [
+    {
+      "file": {
+        "mime-type": "image/png",
+        "name": "krakenBinaryImage",
+        "options": {
+          "type": "bw",
+          "visualization": true
+        },
+        "url": "http://divaservices.unifr.ch/images/fearfulneedyinchworm/binarizationkrakenbinarization1_0/krakenBinaryImage_0.png"
+      }
+    }
+  ],
+  "status": "done",
+  "inputImage": "http://divaservices.unifr.ch/images/fearfulneedyinchworm/original/input0.png",
+  "resultLink": "http://divaservices.unifr.ch/images/fearfulneedyinchworm/binarizationkrakenbinarization1_0/input0.json",
+  "collectionName": "fearfulneedyinchworm",
+}
+```
+
+The contents are as follows: 
+
+* ``output``: The outputs produced by the method. Currently the content objects can be quite freely designed but this will change in an upcoming release.
+* ``status``: A status field
+* ``inputImage``: The used input image
+* ``resultLink``: The URL to access this result
+* ``collectionName``: The collection of this image
