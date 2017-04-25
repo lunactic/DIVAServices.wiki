@@ -24,24 +24,24 @@ Provides an overview of all available methods. The entries follow the following 
     "name": "Text Block Extraction",
     "description": "Text block extraction method",
     "type": "layout analysis",
-    "url": "http://divaservices.unifr.ch/extraction/textblock/1"
+    "url": "http://divaservices.unifr.ch/api/v2/extraction/textblock/1"
   },
   {
     "name": "Multi Scale Interest Point Detection",
     "description": "Multi scale interest point detectors based on Gaussian scale space",
     "type": "interest points",
-    "url": "http://divaservices.unifr.ch/ipd/multiscale/1"
+    "url": "http://divaservices.unifr.ch/api/v2/ipd/multiscale/1"
   },
   {
     "name": "kraken binarization",
     "description": "Binarization from the kraken package",
     "type": "binarization",
-    "url": "http://divaservices.unifr.ch/binarization/krakenbinarization/1"
+    "url": "http://divaservices.unifr.ch/api/v2/binarization/krakenbinarization/1"
   }
 ]
 ```
 
-###<a name="methodinfo"> Method information
+### <a name="methodinfo"> Method information
 To access detailed information about a method create a GET request to the specific url (e.g. http://divaservices.unifr.ch/binarization/krakenbinarization/1).
 This will return a JSON object of the detailed information:
 
@@ -49,17 +49,19 @@ This will return a JSON object of the detailed information:
 ``` JSON
 {
   "general": {
-    "name": "Seam Carving Textline Extraction",
-    "description": "Text line extraction using seam carving method",
-    "author": "Nikolaos Arvanitopoulos",
+    "name": "seam carving text line extraction",
+    "description": "Text Line Segmentation using Seam Carving",
+    "developer": "Nikolaos Arvanitopoulos",
     "affiliation": "EPFL",
-    "email": "no_email@no-email.com",
+    "email": "nick.arvanitopoulos@epfl.ch",
+    "author": "Manuel Bouillon",
     "website": "http://ivrl.epfl.ch/research/handwriting_recognition/text_line_extraction",
     "DOI": "10.1109/ICFHR.2014.127",
+    "type": "segmentation",
     "license": "Other",
-    "type": "textline",
-    "expectedRuntime": -1,
-    "executions": 0
+    "ownsCopyright": "1",
+    "expectedRuntime": 17.666666666666668,
+    "executions": 3
   },
   "input": [
     {
@@ -68,18 +70,14 @@ This will return a JSON object of the detailed information:
       }
     },
     {
-      "inputImage": {
-        "userdefined": false
-      }
-    },
-    {
-      "outputFolder": {
-        "userdefined": false
-      }
-    },
-    {
-      "inputFileExtension": {
-        "userdefined": false
+      "file": {
+        "name": "inputImage",
+        "description": "the image to process",
+        "options": {
+          "required": true,
+          "mimeType": "image/jpeg"
+        },
+        "userdefined": true
       }
     },
     {
@@ -94,8 +92,8 @@ This will return a JSON object of the detailed information:
         "options": {
           "required": true,
           "default": 0.0003,
-          "min": 0.0001,
-          "max": 0.9999,
+          "min": 0,
+          "max": 1,
           "steps": 0.0001
         },
         "userdefined": true
@@ -106,7 +104,7 @@ This will return a JSON object of the detailed information:
         "name": "slices",
         "description": "number of image slices for projection profile matching",
         "options": {
-          "required": true,
+          "required": false,
           "default": 4,
           "min": 2,
           "max": 8,
@@ -138,6 +136,7 @@ This will return a JSON object of the detailed information:
   ]
 }
 ```
+
 The ``general`` section contains overview information about the method, its creator and runtime information.
 
 The ``input`` section contains information about parameters this method needs. (For details see [Performing a POST request](#execution))
@@ -182,27 +181,6 @@ Provides information about wheter or not an image is available.
   "collection": "steepwarmarachnid"
 }
 ```
-#### /images/results/:md5
-Provides a list of all results that have been computed on an image.
-
-**Example Response**
-``` JSON
-[
-  {
-    "resultLink": "http://192.168.56.101:8080/images/sweetusefulkilldeer/binarizationkrakenbinarization1_0/input0.json",
-    "method": "binarizationkrakenbinarization1",
-    "collectionName": "sweetusefulkilldeer",
-    "parameters": "323217f643c3e3f1fe7532e72ac01bb0748c97be"
-  },
-  {
-    "resultLink": "http://192.168.56.101:8080/images/sweetusefulkilldeer/binarizationotsubinarization1_0/input0.json",
-    "method": "binarizationotsubinarization1",
-    "collectionName": "sweetusefulkilldeer",
-    "parameters": "323217f643c3e3f1fe7532e72ac01bb0748c97be"
-  }
-]
-```
-
 
 ### Retrieving results
 #### /collectionResultUrl
@@ -283,24 +261,28 @@ Image data can be provided using the /upload route described below.
 
 ### /upload
 
-It is possible to send one, or multiple images at once to store them on the DIVAServices backend. Each POST request to upload leads to the creation of a new collection where all images are stored in together.
+It is possible to send one, or multiple files at once to store them on the DIVAServices back end. Each POST request to upload leads to the creation of a new collection where all files are stored together.
 
-Images can be provided as the following types:
+Images can be provided as the following ``type``s:
  * ``image``: the image encoded as base64 string. This should be used as a fallback if the image can not be provided over http.
  * ``url``: A URL to the image
  * ``iiif``: A URL to a IIIF manifest file. The process will automatically fetch all images included in the manifest
 
+ ``name`` is the name the file should have on the server (without file extension)
+
 **Request body for a single image**
 ```` JSON
 {
-    "images": [
+    "files": [
         {
             "type": "url",
-            "value": "http://www.e-codices.unifr.ch/loris/ubb/ubb-A-II-0004/ubb-A-II-0004_0002r.jp2/full/pct:25/0/default.jpg"
+            "value": "http://www.e-codices.unifr.ch/loris/ubb/ubb-A-II-0004/ubb-A-II-0004_0002r.jp2/full/pct:25/0/default.jpg",
+            "name" : "image"
         }
     ]
 }
 ````
+
 
 **Request for multiple images**
 ````JSON
@@ -308,11 +290,13 @@ Images can be provided as the following types:
 	"images":[
 		{
 			"type":"url",
-			"value":"http://www.e-codices.unifr.ch/loris/ubb/ubb-A-II-0004/ubb-A-II-0004_0002r.jp2/full/pct:25/0/default.jpg"
+			"value":"http://www.e-codices.unifr.ch/loris/ubb/ubb-A-II-0004/ubb-A-II-0004_0002r.jp2/full/pct:25/0/default.jpg",
+      "name": "image1"
 		},
 		{
 			"type":"url",
-			"value":"http://www.e-codices.unifr.ch/loris/saa/saa-4530/saa-4530_029.jp2/full/pct:25/0/default.jpg"
+			"value":"http://www.e-codices.unifr.ch/loris/saa/saa-4530/saa-4530_029.jp2/full/pct:25/0/default.jpg",
+      "name":"image2"
 		}
 	]
 }
@@ -354,32 +338,26 @@ The example method from the information section can be excuted as follows:
 **Example Request**
 ```JSON
 {
-  "images":[
-    {
-      "type":"collection",
-      "value":"fearfulneedyinchworm"
-    }
-  ],
-  "inputs":{
-    "sigma":3,
-    "slices":4,
-    "smooth":0.0003,
-    "highlighter":{
-      "closed":true,
-      "type":"rectangle",
-      "segments":[
-        [
-          0,0
-        ],[
-          0,100
-        ],[
-          100,100
-        ],[
-          100,0
-        ]
-      ]
-    }
-  }
+	"parameters":{
+		"highlighter":{
+			"type":"rectangle",
+			"closed":true,
+			"segments":[
+				[1,1],
+				[1,6196],
+				[4395,6196],
+				[4395,1]
+			]
+		},
+		"smooth": 0.0003,
+		"slices": 4,
+		"sigma": 3
+	},
+	"data":[
+		{
+			"inputImage": "mammothsecondarydromaeosaur/bnf-lat11641_001r.jpeg"
+		}
+	]
 }
 ```
 
@@ -388,12 +366,12 @@ The example method from the information section can be excuted as follows:
 {
 	"results": [
 		{
-			"md5": "c82dbc39d70b495d33ac6546c0551e8a",
-			"resultLink": "http://divaservices.unifr.ch/images/fearfulneedyinchworm/binarizationkrakenbinarization1_0/input0.json"
+			"resultLink": "http://134.21.72.48:8080/results/sameturbulentynambu/data_0/data_0.json"
 		}
 	],
-	"collection": "fearfulneedyinchworm",
-	"resultLink": "http://divaservices.unifr.ch/images/fearfulneedyinchworm/binarizationkrakenbinarization1_0/result.json",
+	"collection": "sameturbulentynambu",
+	"resultLink": "http://134.21.72.48:8080/results/sameturbulentynambu.json",
+	"message": "This url is available for 24 hours",
 	"status": "done",
 	"statusCode": 202
 }
