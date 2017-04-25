@@ -150,29 +150,40 @@ Returns a list of all currently available collections in a JSON-Array:
 ``` JSON
 {
   "collections": [
-    "test"
+    {
+      "collection": {
+        "name": "wisescratchymonarch",
+        "url": "http://127.0.0.1:8080/collections/wisescratchymonarch"
+      }
+    }
   ]
 }
 ```
 
 #### /collection/:collection
-Returns detailed information about a collection.
+Returns detailed information about a collection. Including a list of images that are in this collection.
 
 **Example Response**
 ``` JSON
 {
   "statusCode": 200,
   "statusMessage": "Collection is available",
-  "percentage": 100
+  "percentage": 100,
+  "images": [
+    {
+      "image": {
+        "md5": "d41d8cd98f00b204e9800998ecf8427e",
+        "url": "http://134.21.72.48:8080/files/wisescratchymonarch/original/bnf-lat11641_001r.jpeg",
+        "identifier": "wisescratchymonarch/bnf-lat11641_001r.jpeg"
+      }
+    }
+  ]
 }
 ``` 
 
-#### /collections/:collection/:execution
-Creates a zip file containing all results of a specific execution that can be downloaded.
-
 ### Image Information
-#### /images/check/:md5
-Provides information about wheter or not an image is available.
+#### /images/:md5/check
+Provides information about whether or not an image is available.
 
 **Example Response**
 ``` JSON
@@ -186,28 +197,23 @@ Provides information about wheter or not an image is available.
 #### /collectionResultUrl
 The url for the collection result is built the following:
 
-``http://$BASE_URL$/images/$COLLECTION_NAME$/$METHOD_NAME$_$EXECUTION_NUMBER$/result.json``
-
-where:
- - ``$BASE_URL$``: is the base url of the server (e.g. divaservices.unifr.ch)
- - ``$COLLECTION_NAME$``: is the name of the collection
- - ``$METHOD_NAME$``: is the internal name of the method
- - ``$EXECUTION_NUMBER$``: is a running execution number
+``http://$BASE_URL$/results/$RANDOM_NAME$.json``
 
 The response contains the URLs to all existing result files of the computed results on the individual input files.
 
 **Example Response**
 ``` JSON
 {
-        "results": [
-                {
-                        "md5": "c82dbc39d70b495d33ac6546c0551e8a",
-                        "resultLink": "http://192.168.56.101:8080/images/sweetusefulkilldeer/binarizationkrakenbinarization1_0/input0.json"
-                }
-        ],
-        "collection": "sweetusefulkilldeer",
-        "resultLink": "http://192.168.56.101:8080/images/sweetusefulkilldeer/binarizationkrakenbinarization1_0/result.json",
-        "status": "done"
+	"results": [
+		{
+			"resultLink": "http://134.21.72.48:8080/results/cornflowerbluepeskyseahog/data_0/data_0.json"
+		}
+	],
+	"collection": "whiteimpartialborer",
+	"resultLink": "http://134.21.72.48:8080/results/whiteimpartialborer.json",
+	"message": "This url is available for 24 hours",
+	"status": "done",
+	"statusCode": 202
 }
 ```
 
@@ -215,15 +221,13 @@ The response contains the URLs to all existing result files of the computed resu
 To retrieve the actual results of a computed input image or on input data follow the ``resultLink```URL retrieved from either the collection results or the response from a POST request (see [Performing a POST request](#execution))
 The content of  follows the following JSON-Schema: [responseSchema.json](../blob/release-1.1/conf/schemas/responseSchema.json)
 
-The URL to retrieve a detailed result has the following scheme: ``http://$BASE_URL$/images/$COLLECTION_NAME$/$METHOD_NAME$_$EXECUTION_NUMBER$/$IMAGE_NAME$.json ``
+The URL to retrieve a detailed result has the following scheme: ``http://$BASE_URL$/results/$RANDOM_NAME$/$data_$x$/data_$i$.json ``
 
 where:
  - ``$BASE_URL$``: is the base url of the server (e.g. divaservices.unifr.ch)
- - ``$COLLECTION_NAME$``: is the name of the collection
- - ``$METHOD_NAME$``: is the internal name of the method
- - ``$EXECUTION_NUMBER$``: is a running execution number
- - ``$IMAGE_NAME$``: is the filename of the image on DIVAServices
-
+ - ``$RANDOM_NAME$``: is a random identifier for the execution
+ - ``$i$``: refers to the i-th data item that was provided in the request
+ 
 **Example Response**
 ```` JSON 
 {
@@ -231,20 +235,18 @@ where:
     {
       "file": {
         "mime-type": "image/png",
-        "name": "krakenBinaryImage",
+        "name": "krakenBinaryImage.png",
         "options": {
           "type": "bw",
           "visualization": true
         },
-        "url": "http://192.168.56.101:8080/images/sweetusefulkilldeer/binarizationkrakenbinarization1_0/krakenBinaryImage_0.png"
+        "url": "http://127.0.0.1:8080/results/wrathfulacclaimedsteer/data_0/krakenBinaryImage.png"
       }
     }
   ],
   "status": "done",
-  "inputImage": "http://192.168.56.101:8080/images/sweetusefulkilldeer/original/input0.png",
-  "resultLink": "http://192.168.56.101:8080/images/sweetusefulkilldeer/binarizationkrakenbinarization1_0/input0.json",
-  "collectionName": "sweetusefulkilldeer",
-  "resultZipLink": "http://192.168.56.101:8080/collection/sweetusefulkilldeer/binarizationkrakenbinarization1_0"
+  "resultLink": "http://127.0.0.01:8080/results/wrathfulacclaimedsteer/data_0/data_0.json",
+  "collectionName": "wrathfulacclaimedsteer"
 }
 ````
 
@@ -325,15 +327,15 @@ Images can be provided as the following ``type``s:
 Methods can be executed using POST requests to the URLs of a specific method.
 
 ### <a name="execution"> Performing a POST request
-A method can be executed with a POST request to the respecting URL (e.g http//divaservices.unifr.ch/binarization/krakenbinarization/1)
+A method can be executed with a POST request to the respecting URL (e.g http//divaservices.unifr.ch/api/v2/binarization/krakenbinarization/1)
 
 The method information (see [get method information](#methodinfo)) provides the necessary information about which parameters need to be set.
 
-Parameters with ``userdefined:false`` do not need to be explicetly set.
+Parameters with ``userdefined:false`` do not need to be explicitly set.
 
 To execute a method create a POST request to the specific method URL.
 
-The example method from the information section can be excuted as follows:
+The example method from the information section can be executed as follows:
 
 **Example Request**
 ```JSON
