@@ -1,4 +1,22 @@
-# Installation
+Installing DIVAServices is possible in two ways: Docker or Local
+The Docker installation is for sure the easier one to perform but is not fully tested yet.
+
+# Docker Installation
+This will install DIVAServices within a docker container
+For detailed instructions see also the [Developemnt Instructions](https://github.com/lunactic/DIVAServices/wiki/Development)
+
+1. Checkout the repository
+1. Install Docker
+1. Change the values in the `docker-compose.yaml` file 
+1. Change `command` in the `docker-compose.yaml` file to `npm run start`
+1. Create a `.env` file with the appropriate values
+1. Change the values in the `server.dev.json` file
+1. Build the Docker Container run `docker-compose build`
+1. Start the Container with `docker-compose up`
+
+
+# Local Installation
+This will install DIVAServices without docker
 
 1. Checkout the repository.
 2. Install the mandatory dependencies:

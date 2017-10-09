@@ -10,6 +10,7 @@ It will cover the following information:
 # Content
 
 - [Installation](https://github.com/lunactic/DIVAServices/wiki/Installation) (for running on a different system)
+- [Development](https://github.com/lunactic/DIVAServices/wiki/Development) (for setting up a development infrastructure)
 - [Communication](https://github.com/lunactic/DIVAServices/wiki/Communication)
 - [DIVAServices-Spotlight](https://github.com/lunactic/DIVAServices/wiki/Spotlight)
 - [DIVAServices-Communicator](https://github.com/lunactic/DIVAServices/wiki/Communicator)
